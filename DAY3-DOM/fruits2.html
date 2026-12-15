@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+            background-color: lightyellow;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input {
+            padding: 8px;
+            border: 2px solid blue;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px;
+            background-color: lightgreen;
+            border: 2px solid green;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #mylist {
+            border: 2px solid black;
+            width: 200px;
+            margin: 20px auto;
+            padding: 20px 40px;
+            background-color: white;
+            text-align: left;
+        }
+
+        li {
+            padding: 5px;
+            color: darkgreen;
+        }
+</style>
+
+</head>
+<body>
+    <div class="box"></div>
+    <h2>Enter Fruit Name</h2>
+
+    <input type="text" id="fruit" placeholder="Enter fruit">
+    <button onclick="addFruit()">Add Fruit</button>
+
+    <h3>Fruit List</h3>
+
+    <ol id="mylist">
+    </ol>
+
+    <script>
+        function addFruit()
+        {
+            var f = document.getElementById("fruit").value;
+
+            if(f == "")
+            {
+                alert("Please enter fruit name");
+            }
+            else
+            {
+                var li = document.createElement("li");
+
+                li.innerHTML = f;
+
+                document.getElementById("mylist").appendChild(li);
+
+                document.getElementById("fruit").value = "";
+            }
+        }
+    </script>
+    </div>
+</body>
+</html>

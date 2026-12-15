@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       .col{
+        width:40%;
+        border:solid;
+        padding: 20pt;
+        float:left;
+        margin:5pt;
+
+       }
+       
+    </style>
+    <script>
+        fruits=['mango','guava','apple']
+        function fruits1(){
+            var s="<ol>"
+            for(const element of fruits){
+                s=s+"<li>"+element+"</li>"
+            }
+            s=s+"</ol>"
+            console.log(s)
+            document.getElementById('id1').innerHTML=s;
+        }
+        function add(){
+            fruits.push(document.getElementById("id2").value)
+            fruits1()
+        }
+        function delete1(){
+            fruits.pop()
+            fruits1()
+        }
+        function deleteKey(){
+            var c=fruits.indexOf(document.getElementById("id2").value)
+
+            // fruits.splice(c,1);
+            // fruits1()
+            if (c !== -1) {
+                fruits.splice(c, 1);
+               fruits1();
+            } 
+           else {
+           alert("Fruit not found!");
+          }
+        }
+        function reverse1(){
+            fruits.reverse();
+            fruits1();
+        }
+        
+        function sort1(){
+          
+            fruits.sort()
+            fruits1()
+        }
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</head>
+<body onload="fruits1()">
+    
+    <!-- <div class="style">
+        <div class="box1">
+            <label>enter fruit</label>
+            <input type="text" id="id1">
+            <button class="btn" onclick="addToList()">ADD Item</button>
+        </div>
+        <div class="box2">
+            <h2>All fruits</h2>
+            <ol id="id2">
+
+            </ol>
+        </div>
+    </div> -->
+    <div class="col">
+        <div>enter fruit<input id="id2"></div>
+        <button onclick="add()">ADD Fruit</button>
+        <button onclick="delete1()">Del Fruit</button>
+        <button onclick="deleteKey()">Delete given</button>
+        <button onclick="reverse1()">reverse</button>
+        <button onclick="sort1()">sort</button>
+    </div>
+    <div class="col" id="id1"></div>
+        
+    </div>
+    </div>
+</body>
+</html>

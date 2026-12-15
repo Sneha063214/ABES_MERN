@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //reference copy
+        var ar1=[1,2,3,4,5]
+        var ar2=ar1;
+        //shallow copy 
+        ar3=[...ar1]
+        console.log(ar3)
+        ar1.push(22)
+        console.log(ar2)
+        console.log(ar3)
+
+        var user1={
+            "id":100001,
+            "name":"kamal",
+            "salary":20000,
+        }
+
+        var user2=user1;
+        var user3={...user1}
+        user1.id=878787;
+        console.log(user2)
+        console.log(user3)
+
+        //addition using normal function
+
+
+        //rest operator
+        var sum=0;
+        function add1(a,...b){
+            for(s of b){
+                sum=sum+s;
+            }
+            return sum;
+        }
+        add1(11,22,33,44)
+        console.log("sum is ",sum)
+
+
+
+
+    </script>
+</body>
+</html>
